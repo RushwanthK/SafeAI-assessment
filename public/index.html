@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Service Health</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="page-header">
+    <div>
+      <h1>Service health</h1>
+      <p class="subtitle" id="subtitle">Loading…</p>
+    </div>
+  </header>
+
+  <main>
+    <!-- Filters: one row, they scope everything below -->
+    <section class="filters" aria-label="Filters">
+      <div class="filter-group">
+        <span class="filter-label">Date range</span>
+        <div class="presets" id="presets" role="group" aria-label="Date presets"></div>
+        <label class="date-field">From <input type="date" id="from" /></label>
+        <label class="date-field">To <input type="date" id="to" /></label>
+      </div>
+      <div class="filter-group">
+        <span class="filter-label">Services</span>
+        <div class="chips" id="service-chips" role="group" aria-label="Services"></div>
+        <button type="button" class="link-btn" id="all-services">All</button>
+      </div>
+    </section>
+
+    <p class="error-msg" id="error-msg" hidden></p>
+
+    <div id="content">
+      <section id="alerts" aria-live="polite"></section>
+
+      <section class="kpis" id="kpis" aria-label="Headline numbers"></section>
+      <p class="window-note" id="window-note"></p>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>Services, worst first</h2>
+          <span class="hint">Click a row to look at one service</span>
+        </div>
+        <div class="table-wrap">
+          <table class="svc-table" id="svc-table">
+            <thead>
+              <tr>
+                <th scope="col">Service</th>
+                <th scope="col">Status</th>
+                <th scope="col" class="num">Error rate</th>
+                <th scope="col" class="num">p95 latency</th>
+                <th scope="col" class="num">Spend</th>
+                <th scope="col" class="num">Cost / 1k req</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="charts">
+        <figure class="card chart-card">
+          <figcaption>
+            <h2>Error rate by day</h2>
+            <span class="hint">errors ÷ requests · shaded = weekend</span>
+          </figcaption>
+          <div class="legend" data-legend-for="errors"></div>
+          <div class="chart-box"><canvas id="chart-errors" aria-label="Daily error rate per service" role="img"></canvas></div>
+        </figure>
+        <figure class="card chart-card">
+          <figcaption>
+            <h2>p95 latency by day</h2>
+            <span class="hint">milliseconds · gaps = missing data</span>
+          </figcaption>
+          <div class="legend" data-legend-for="p95"></div>
+          <div class="chart-box"><canvas id="chart-p95" aria-label="Daily p95 latency per service" role="img"></canvas></div>
+        </figure>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>Data quality</h2>
+          <span class="hint" id="dq-count"></span>
+        </div>
+        <p class="dq-intro">The raw file had problems. Here's what was fixed before any number above was calculated.</p>
+        <ul class="dq-list" id="dq-list"></ul>
+      </section>
+    </div>
+  </main>
+
+  <script src="/vendor/chart.js/chart.umd.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
